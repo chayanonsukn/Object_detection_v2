@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 5
+names: ['Board maker', 'Calculator', 'Correction fluid', 'Liquid tape', 'Ruler']
+
+roboflow:
+  workspace: yannawuts-workspace
+  project: project_peaung
+  version: 3
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/yannawuts-workspace/project_peaung/dataset/3

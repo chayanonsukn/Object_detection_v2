@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Stationery Detection</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <div class="app-layout">
+        <header>
+            <h2>AI Stationery Detection</h2>
+            <p class="subtitle">ระบบตรวจนับเครื่องเขียนและคิดเงินอัตโนมัติ</p>
+        </header>
+
+        <div class="container">
+            <!-- ฝั่งซ้าย: กล้อง ป้ายสถานะ และปุ่มเครื่องมือควบคุมต่างๆ -->
+            <div class="camera-panel">
+                <div class="video-container">
+                    <div id="status-badge" class="status-badge live">
+                        <span class="dot"></span> Live
+                    </div>
+                    <img id="camera-feed" src="/video">
+                    <img id="image-feed" style="display: none;">
+                    <video id="video-feed" style="display: none;" controls autoplay muted></video>
+                </div>
+
+                <div class="controls-wrapper">
+                    <div class="main-actions">
+                        <button class="btn btn-primary" onclick="scan()">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="m10 8 6 4-6 4V8z"></path>
+                            </svg>
+                            สแกน (Scan)
+                        </button>
+                        <button class="btn btn-danger" onclick="stopScan()">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+                                <path d="M9 9h6v6H9z"></path>
+                            </svg>
+                            หยุด (Stop)
+                        </button>
+                        <button class="btn btn-secondary" onclick="resetView()">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                                <path d="M3 3v5h5"></path>
+                            </svg>
+                            รีเซ็ต (Reset)
+                        </button>
+                    </div>
+
+                    <div class="upload-section">
+                        <div class="upload-btn-wrapper">
+                            <button class="btn btn-outline" onclick="document.getElementById('imageUpload').click()">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path
+                                        d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z">
+                                    </path>
+                                    <circle cx="12" cy="13" r="3"></circle>
+                                </svg>
+                                อัพโหลดรูป
+                            </button>
+                            <input type="file" id="imageUpload" accept="image/*" style="display: none;">
+                        </div>
+
+                        <div class="upload-btn-wrapper">
+                            <button class="btn btn-outline" onclick="document.getElementById('videoUpload').click()">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="m22 8-6 4 6 4V8Z"></path>
+                                    <rect x="2" y="6" width="14" height="12" rx="2" ry="2"></rect>
+                                </svg>
+                                อัพโหลดวิดีโอ
+                            </button>
+                            <input type="file" id="videoUpload" accept="video/*" style="display: none;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ฝั่งขวา: ใบเสร็จแสดงรายการสินค้าและคิดเงิน -->
+            <div class="receipt-panel">
+                <div class="receipt-header">
+                    <h3>🛒 ใบเสร็จรับเงิน</h3>
+                    <p class="receipt-date" id="receipt-date"></p>
+                </div>
+
+                <div class="receipt-items-container">
+                    <ul id="items" class="receipt-list">
+                        <!-- ข้อมูลสินค้าจะถูกเอามาใส่ตรงนี้ด้วย script.js -->
+                        <div class="empty-state">กรุณาสแกนสินค้า...</div>
+                    </ul>
+                </div>
+
+                <div class="receipt-footer">
+                    <div class="total-row">
+                        <span>ยอดชำระสุทธิ</span>
+                        <div class="total-amount"><span id="total">0</span> ฿</div>
+                    </div>
+                    <button class="btn btn-checkout" onclick="checkout()">
+                        ชำระเงิน (Checkout)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- หน้าต่างป๊อปอัพโชว์ตอนกดชำระเงิน -->
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content">
+            <div class="success-icon">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="3"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+            </div>
+            <h3>ชำระเงินสำเร็จ!</h3>
+            <p class="modal-amount">ยอดรวม: <span id="modal-total">0</span> บาท</p>
+            <p class="modal-desc">ขอบคุณที่ใช้บริการระบบตรวจนับเครื่องเขียนอัตโนมัติ</p>
+            <button class="btn btn-primary" onclick="closeModal()">ปิดหน้าต่าง</button>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+
+</html>

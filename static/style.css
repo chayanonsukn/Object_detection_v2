@@ -1,0 +1,452 @@
+/* โทนสีหลักและค่าตัวแปรอ้างอิงของระบบ */
+:root {
+    --primary-color: #3b82f6;
+    --primary-hover: #2563eb;
+    --danger-color: #ef4444;
+    --danger-hover: #dc2828;
+    --success-color: #22c55e;
+    --success-hover: #16a34a;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --bg-main: #f8fafc;
+    --bg-card: #ffffff;
+    --border-color: #e2e8f0;
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    --radius-md: 12px;
+    --radius-lg: 20px;
+}
+
+body {
+    font-family: 'Kanit', sans-serif;
+    background: linear-gradient(135deg, #f0fdfa 0%, #eff6ff 100%);
+    color: var(--text-main);
+    margin: 0;
+    min-height: 100vh;
+}
+
+.app-layout {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+header h2 {
+    margin: 0;
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: #0f172a;
+    letter-spacing: -0.5px;
+}
+
+.subtitle {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    margin-top: 8px;
+}
+
+.container {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+/* ---------------- ส่วนของหน้าจอกล้อง ---------------- */
+.camera-panel {
+    flex: 1;
+    background: var(--bg-card);
+    padding: 24px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    max-width: 750px;
+}
+
+.video-container {
+    position: relative;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: #000;
+    border: 1px solid var(--border-color);
+    aspect-ratio: 16/9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.video-container img,
+.video-container video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: opacity 0.3s ease;
+}
+
+/* ป้ายสถานะ (กล้องสด, อัพโหลด) ในวิดีโอ */
+.status-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    color: white;
+    padding: 6px 14px;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 10;
+    transition: all 0.3s ease;
+}
+
+.status-badge.live .dot {
+    background-color: var(--success-color);
+    box-shadow: 0 0 8px var(--success-color);
+    animation: pulse 1.5s infinite;
+}
+
+.status-badge.paused .dot {
+    background-color: #f59e0b;
+}
+
+.status-badge.upload .dot {
+    background-color: var(--primary-color);
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(0.95);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.2);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: scale(0.95);
+        opacity: 1;
+    }
+}
+
+/* ---------------- ปุ่มควบคุมต่างๆด้านล่างกล้อง ---------------- */
+.controls-wrapper {
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.main-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.upload-section {
+    display: flex;
+    gap: 12px;
+    border-top: 1px dashed var(--border-color);
+    padding-top: 16px;
+}
+
+.btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    flex: 1;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: white;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
+}
+
+.btn-primary:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+.btn-danger {
+    background: var(--danger-color);
+    color: white;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.25);
+}
+
+.btn-danger:hover {
+    background: var(--danger-hover);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: #e2e8f0;
+    color: var(--text-main);
+}
+
+.btn-secondary:hover {
+    background: #cbd5e1;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid var(--border-color);
+    color: var(--text-main);
+    padding: 10px 20px;
+}
+
+.btn-outline:hover {
+    background: var(--bg-main);
+    border-color: #cbd5e1;
+}
+
+.upload-btn-wrapper {
+    flex: 1;
+    display: flex;
+}
+
+.upload-btn-wrapper .btn {
+    width: 100%;
+}
+
+/* ---------------- ส่วนใบเสร็จรับเงินฝั่งขวา ---------------- */
+.receipt-panel {
+    width: 380px;
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    height: 100%;
+    min-height: 500px;
+}
+
+.receipt-header {
+    background: #0f172a;
+    color: white;
+    padding: 24px 20px;
+    text-align: center;
+}
+
+.receipt-header h3 {
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: 500;
+}
+
+.receipt-date {
+    margin: 8px 0 0 0;
+    font-size: 0.9rem;
+    color: #94a3b8;
+}
+
+.receipt-items-container {
+    padding: 20px;
+    flex: 1;
+    overflow-y: auto;
+    background: url('data:image/svg+xml;utf8,<svg width="100%" height="20" xmlns="http://www.w3.org/2000/svg"><path d="M0,20 L10,0 L20,20 L30,0 L40,20 L50,0 L60,20 L70,0 L80,20 L90,0 L100,20" fill="%23f8fafc"/></svg>') top left / 100px 20px repeat-x, var(--bg-card);
+    padding-top: 30px;
+}
+
+.receipt-list {
+    margin: 0;
+    padding: 0;
+}
+
+.receipt-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px dashed var(--border-color);
+    font-size: 1.05rem;
+    animation: slideIn 0.3s ease-out forwards;
+}
+
+.receipt-list .item-name {
+    font-weight: 500;
+}
+
+.receipt-list .item-qty {
+    color: var(--text-muted);
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.empty-state {
+    text-align: center;
+    color: #cbd5e1;
+    padding: 40px 0;
+    font-style: italic;
+}
+
+.receipt-footer {
+    padding: 20px;
+    background: #f8fafc;
+    border-top: 2px dashed #e2e8f0;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.total-row span {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.total-amount {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-checkout {
+    width: 100%;
+    background: var(--success-color);
+    color: white;
+    font-size: 1.1rem;
+    padding: 14px;
+    box-shadow: 0 4px 15px rgba(34, 197, 94, 0.3);
+}
+
+.btn-checkout:hover {
+    background: var(--success-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(34, 197, 94, 0.4);
+}
+
+/* ---------------- ป๊อปอัพหน้าจอตอนชำระเงินสำเร็จ ---------------- */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.modal.show {
+    display: flex;
+    opacity: 1;
+}
+
+.modal-content {
+    background: white;
+    padding: 40px;
+    border-radius: var(--radius-lg);
+    text-align: center;
+    transform: scale(0.9);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+.modal.show .modal-content {
+    transform: scale(1);
+}
+
+.success-icon {
+    width: 80px;
+    height: 80px;
+    background: #dcfce7;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+}
+
+.modal h3 {
+    margin: 0 0 10px 0;
+    font-size: 1.8rem;
+    color: #0f172a;
+}
+
+.modal-amount {
+    font-size: 1.5rem;
+    color: var(--success-color);
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.modal-desc {
+    color: var(--text-muted);
+    margin-bottom: 24px;
+}
+
+.modal .btn {
+    width: 100%;
+}
+
+/* ปรับมุมมองสำหรับหน้าจอขนาดเล็ก (มือถือ/แท็บเล็ต) */
+@media (max-width: 900px) {
+    .container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .camera-panel,
+    .receipt-panel {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .main-actions,
+    .upload-section {
+        flex-direction: column;
+    }
+}
