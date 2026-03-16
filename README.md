@@ -79,3 +79,4 @@ python app.py
 - **YOLOv8 (Ultralytics)** – โมเดล AI สำหรับตรวจจับวัตถุ
 - **OpenCV** – ประมวลผลภาพและวิดีโอ
 - **HTML/CSS/JS** – หน้าเว็บ frontend
+# Object_detection_v2
